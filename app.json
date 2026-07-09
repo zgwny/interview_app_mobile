@@ -1,15 +1,18 @@
 {
   "expo": {
-    "name": "interview_app_mobile",
+    "name": "面试题练习",
     "slug": "interview_app_mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "scheme": "interview",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.zgwny.interviewapp"
     },
     "android": {
+      "package": "com.zgwny.interviewapp",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -20,6 +23,19 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "experiments": {
+      "baseUrl": "/mobile"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-status-bar",
+      "expo-font",
+      "expo-splash-screen"
+    ],
+    "extra": {
+      "apiBase": "http://49.232.199.82"
     }
   }
 }
