@@ -35,5 +35,7 @@ export const categoryColor: Record<string, string> = {
   node:       '#722ed1',
   network:    '#eb2f96',
   algorithm:  '#fa541c',
+  sql:        '#fa8c16',
+  devops:     '#13c2c2',
   other:      '#8c8c8c',
 };

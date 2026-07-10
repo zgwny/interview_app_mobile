@@ -20,11 +20,13 @@ export default function MarkdownView({ children }: Props) {
     // 行内代码
     code_inline: {
       backgroundColor: '#f0f0f0',
-      borderRadius: 4,
-      paddingHorizontal: 5,
+      borderRadius: 3,
+      paddingHorizontal: 4,
+      paddingVertical: 0,
       fontFamily: 'monospace',
-      fontSize: 13,
+      fontSize: 12,
       color: '#e83e8c',
+      lineHeight: 18,
     },
 
     // fence 和 code_block 都直接作用于 <Text> 组件

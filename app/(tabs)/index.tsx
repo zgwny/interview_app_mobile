@@ -2,9 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { FlatList, View, StyleSheet, RefreshControl } from 'react-native';
 import { Searchbar, Chip, ActivityIndicator, Text, FAB } from 'react-native-paper';
 import { router } from 'expo-router';
-import { listQuestions, CATEGORIES, DIFFICULTIES, type Question, type QuestionListParams } from '../../src/api/questions';
+import { listQuestions, DIFFICULTIES, type Question, type QuestionListParams } from '../../src/api/questions';
+import { listCategories, type Category } from '../../src/api/categories';
 import QuestionCard from '../../src/components/QuestionCard';
-import { categoryColor, difficultyColor } from '../../src/theme';
+import { difficultyColor } from '../../src/theme';
 
 export default function QuestionsTab() {
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -14,6 +15,11 @@ export default function QuestionsTab() {
   const [params, setParams]       = useState<QuestionListParams>({ page: 1, limit: 15 });
   const [hasMore, setHasMore]     = useState(true);
   const [keyword, setKeyword]     = useState('');
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  useEffect(() => {
+    listCategories().then((res) => setCategories(res.data.categories)).catch(() => {});
+  }, []);
 
   const load = useCallback(async (p: QuestionListParams, append = false) => {
     try {
@@ -66,25 +72,25 @@ export default function QuestionsTab() {
         />
       </View>
 
-      {/* 分类筛选 */}
+      {/* 分类筛选（动态加载）*/}
       <FlatList
         horizontal
-        data={CATEGORIES as unknown as string[]}
-        keyExtractor={(i) => i}
+        data={categories}
+        keyExtractor={(c) => c.name}
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.chips}
         renderItem={({ item }) => {
-          const selected = params.category === item;
-          const color = categoryColor[item] ?? '#8c8c8c';
+          const selected = params.category === item.name;
+          const color = item.color ?? '#8c8c8c';
           return (
             <Chip
               selected={selected}
-              onPress={() => setFilter('category', item as any)}
+              onPress={() => setFilter('category', item.name as any)}
               style={{ marginRight: 8, backgroundColor: selected ? color + '33' : '#f0f0f0' }}
               textStyle={{ color: selected ? color : '#666', fontSize: 12 }}
               compact
             >
-              {item}
+              {item.label || item.name}
             </Chip>
           );
         }}

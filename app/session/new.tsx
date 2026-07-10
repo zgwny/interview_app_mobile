@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 import { Text, Button, Chip, SegmentedButtons, TextInput, Snackbar } from 'react-native-paper';
 import { router } from 'expo-router';
-import { CATEGORIES, DIFFICULTIES } from '../../src/api/questions';
+import { DIFFICULTIES } from '../../src/api/questions';
+import { listCategories, type Category } from '../../src/api/categories';
 import { createSession } from '../../src/api/sessions';
-import { categoryColor } from '../../src/theme';
 
 export default function NewSessionScreen() {
   const [category, setCategory]     = useState<string>('');
@@ -12,6 +12,11 @@ export default function NewSessionScreen() {
   const [count, setCount]           = useState('10');
   const [loading, setLoading]       = useState(false);
   const [snack, setSnack]           = useState('');
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  useEffect(() => {
+    listCategories().then((res) => setCategories(res.data.categories)).catch(() => {});
+  }, []);
 
   const handleStart = async () => {
     const c = parseInt(count, 10);
@@ -39,19 +44,19 @@ export default function NewSessionScreen() {
       <ScrollView style={styles.container} contentContainerStyle={styles.content}>
         <Text variant="titleMedium" style={styles.label}>分类（可选）</Text>
         <View style={styles.chips}>
-          {(CATEGORIES as unknown as string[]).map((c) => {
-            const selected = category === c;
-            const color = categoryColor[c] ?? '#8c8c8c';
+          {categories.map((c) => {
+            const selected = category === c.name;
+            const color = c.color ?? '#8c8c8c';
             return (
               <Chip
-                key={c}
+                key={c.name}
                 selected={selected}
-                onPress={() => setCategory(selected ? '' : c)}
+                onPress={() => setCategory(selected ? '' : c.name)}
                 style={{ backgroundColor: selected ? color + '33' : '#f5f5f5', marginBottom: 8, marginRight: 8 }}
                 textStyle={{ color: selected ? color : '#666', fontSize: 12 }}
                 compact
               >
-                {c}
+                {c.label || c.name}
               </Chip>
             );
           })}
